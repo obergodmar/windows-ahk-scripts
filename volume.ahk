@@ -1,5 +1,5 @@
-; Increase volume (e.g., Ctrl + Up Arrow)
-^F12::SoundSet +5
+; Increase volume
+^F12::SoundSet("+5")
 
-; Decrease volume (e.g., Ctrl + Down Arrow)
-^F11::SoundSet -5
+; Decrease volume
+^F11::SoundSet("-5")

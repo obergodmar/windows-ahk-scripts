@@ -1,5 +1,8 @@
-; Use CapsLock to switch input sources (Alt + Shift)
-CapsLock::Send #{Space}
+; Use CapsLock to switch input sources (Win + Space)
+CapsLock::Send "#{Space}"
 
-; Optional: To keep CapsLock functionality as a toggle
-+CapsLock::SetCapsLockState, % GetKeyState("CapsLock", "T") ? "Off" : "On"
+; Optional: preserve CapsLock toggle functionality
++CapsLock::
+    state := GetKeyState("CapsLock", "T")
+    SetCapsLockState(state ? "Off" : "On")
+return
