@@ -1,8 +1,12 @@
-; Use CapsLock to switch input sources (Win + Space)
-CapsLock::Send "#{Space}"
+#Requires AutoHotkey v2.0
 
-; Optional: preserve CapsLock toggle functionality
-+CapsLock::
+; CapsLock переключает раскладку (Win + Space)
+CapsLock:: {
+    Send "#{Space}"
+}
+
+; Shift + CapsLock — обычный CapsLock-тогл
++CapsLock:: {
     state := GetKeyState("CapsLock", "T")
     SetCapsLockState(state ? "Off" : "On")
-return
+}
